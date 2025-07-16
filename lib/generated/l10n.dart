@@ -70,20 +70,20 @@ class S {
     return Intl.message('Welcome to', name: 'welcometo', desc: '', args: []);
   }
 
-  /// `Discover a unique shopping experience with FruitHUB. Explore our wide selection of premium fresh fruits and enjoy the best deals and top quality.`
+  /// `Discover a delicious fast food experience with Burger House. Enjoy mouthwatering meals, quick service, and unbeatable value — all in one place!`
   String get splash1 {
     return Intl.message(
-      'Discover a unique shopping experience with FruitHUB. Explore our wide selection of premium fresh fruits and enjoy the best deals and top quality.',
+      'Discover a delicious fast food experience with Burger House. Enjoy mouthwatering meals, quick service, and unbeatable value — all in one place!',
       name: 'splash1',
       desc: '',
       args: [],
     );
   }
 
-  /// `We offer you the finest carefully selected fruits. Check the details, photos, and reviews to make sure you choose the perfect fruit.`
+  /// `We serve fresh, flavorful fast food made just for you. Browse the menu, see what others love, and enjoy every bite!`
   String get splash2 {
     return Intl.message(
-      'We offer you the finest carefully selected fruits. Check the details, photos, and reviews to make sure you choose the perfect fruit.',
+      'We serve fresh, flavorful fast food made just for you. Browse the menu, see what others love, and enjoy every bite!',
       name: 'splash2',
       desc: '',
       args: [],
@@ -1483,6 +1483,201 @@ class S {
       name: 'checkemail',
       desc: '',
       args: [],
+    );
+  }
+
+  /// `day`
+  String get day {
+    return Intl.message('day', name: 'day', desc: '', args: []);
+  }
+
+  /// `gram`
+  String get gram {
+    return Intl.message('gram', name: 'gram', desc: '', args: []);
+  }
+
+  /// `organig`
+  String get organig {
+    return Intl.message('organig', name: 'organig', desc: '', args: []);
+  }
+
+  /// `Experation`
+  String get experation {
+    return Intl.message('Experation', name: 'experation', desc: '', args: []);
+  }
+
+  /// `calories`
+  String get calories {
+    return Intl.message('calories', name: 'calories', desc: '', args: []);
+  }
+
+  /// `Home`
+  String get homeview {
+    return Intl.message('Home', name: 'homeview', desc: '', args: []);
+  }
+
+  /// `My Account`
+  String get account {
+    return Intl.message('My Account', name: 'account', desc: '', args: []);
+  }
+
+  /// `Do you want to logout`
+  String get wanttologout {
+    return Intl.message(
+      'Do you want to logout',
+      name: 'wanttologout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The password provided is too weak.`
+  String get error_weak_password {
+    return Intl.message(
+      'The password provided is too weak.',
+      name: 'error_weak_password',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The account already exists for that email.`
+  String get error_email_already_in_use {
+    return Intl.message(
+      'The account already exists for that email.',
+      name: 'error_email_already_in_use',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unknown Firebase Auth error.`
+  String get error_unknown_firebase {
+    return Intl.message(
+      'Unknown Firebase Auth error.',
+      name: 'error_unknown_firebase',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No user found for that email.`
+  String get error_user_not_found {
+    return Intl.message(
+      'No user found for that email.',
+      name: 'error_user_not_found',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wrong password provided for that user.`
+  String get error_wrong_password {
+    return Intl.message(
+      'Wrong password provided for that user.',
+      name: 'error_wrong_password',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No user is currently signed in.`
+  String get error_no_user_signed_in {
+    return Intl.message(
+      'No user is currently signed in.',
+      name: 'error_no_user_signed_in',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You must enter your current password to re-authenticate.`
+  String get error_require_current_password {
+    return Intl.message(
+      'You must enter your current password to re-authenticate.',
+      name: 'error_require_current_password',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The current password is incorrect.`
+  String get error_invalid_current_password {
+    return Intl.message(
+      'The current password is incorrect.',
+      name: 'error_invalid_current_password',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The new password is too weak.`
+  String get error_new_password_weak {
+    return Intl.message(
+      'The new password is too weak.',
+      name: 'error_new_password_weak',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This email address is already in use.`
+  String get error_email_used {
+    return Intl.message(
+      'This email address is already in use.',
+      name: 'error_email_used',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The email address is invalid.`
+  String get error_invalid_email {
+    return Intl.message(
+      'The email address is invalid.',
+      name: 'error_invalid_email',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please sign in again to perform this action.`
+  String get error_requires_recent_login {
+    return Intl.message(
+      'Please sign in again to perform this action.',
+      name: 'error_requires_recent_login',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `An unknown error occurred.`
+  String get error_unknown {
+    return Intl.message(
+      'An unknown error occurred.',
+      name: 'error_unknown',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to update profile: {error}`
+  String error_profile_update_failed(Object error) {
+    return Intl.message(
+      'Failed to update profile: $error',
+      name: 'error_profile_update_failed',
+      desc: '',
+      args: [error],
+    );
+  }
+
+  /// `Failed to sign out: {error}`
+  String error_signout_failed(Object error) {
+    return Intl.message(
+      'Failed to sign out: $error',
+      name: 'error_signout_failed',
+      desc: '',
+      args: [error],
     );
   }
 }

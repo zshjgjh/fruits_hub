@@ -6,6 +6,7 @@ import 'package:fruits_hub/features/shipping_view/presentation/manager/get_order
 import 'package:fruits_hub/features/shipping_view/presentation/views/widgets/order_card.dart';
 import 'package:fruits_hub/features/shipping_view/presentation/views/widgets/order_step.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 import '../../../../core/utilis/save_user_locally.dart';
 import '../../../../core/utilis/styles.dart';
@@ -73,6 +74,9 @@ class _OrderDetailsViewState extends State<OrderDetailsView> {
                           context,
                           title: S.of(context).orderdetails,
                           isArrowExists: true,
+                        onPressed:(){
+                  PersistentNavBarNavigator.pop(context);
+                  }
                         ),
                         const SizedBox(height: 30),
                         OrderCard(orderEntity: orderEntity!),

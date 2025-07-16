@@ -58,8 +58,10 @@ class _HomeViewBodyState extends State<HomeViewBody>
                 const AdItem(),
                 Row(
                   children: [
+                    Text(S.of(context).bestseller, style: Styles.bold16),
+                    const Spacer(),
                     GestureDetector(
-                      onTap: () {
+                      onTap: (){
                         PersistentNavBarNavigator.pushNewScreen(
                           context,
                           screen: const BestSellerView(),
@@ -68,12 +70,10 @@ class _HomeViewBodyState extends State<HomeViewBody>
                           PageTransitionAnimation.cupertino,
                         );
                       },
-                      child: Text(S.of(context).bestseller, style: Styles.bold16),
-                    ),
-                    const Spacer(),
-                    Text(
-                      S.of(context).showmore,
-                      style: Styles.regular13.copyWith(color: const Color(0xFF949D9E)),
+                      child: Text(
+                        S.of(context).showmore,
+                        style: Styles.regular13.copyWith(color: const Color(0xFF949D9E)),
+                      ),
                     ),
                   ],
                 ),

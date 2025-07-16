@@ -19,7 +19,7 @@ BlocBuilder<ProductsCubit, ProductsState> ourProductsBlocBuilder(context) {
         List<ProductEntity> products = state.products;
         return SliverToBoxAdapter(
           child: SizedBox(
-            height: 150,
+            height: 120,
             child: ListView.builder(itemBuilder: (context, int index) {
               return Padding(
                 padding: const EdgeInsets.all(8.0),

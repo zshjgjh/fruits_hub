@@ -72,8 +72,8 @@ abstract class Styles {
     fontSize: 11,
   );
 
-  static const Color primaryColor = Color(0xff1F5E3B);
-  static const Color lightPrimaryColor = Color(0xFF2D9F5D);
-  static const Color secondaryColor = Color(0xFFF4A91F);
-  static const Color lightSecondaryColor = Color(0xFFF8C76D);
+  static const Color primaryColor = Color(0xffFF6F61);
+  static const Color lightPrimaryColor = Color(0xffFF6F61);
+  static const Color secondaryColor = Color(0xFFF9F9F9);
+  static const Color lightSecondaryColor = Color(0xffFF6F61);
 }

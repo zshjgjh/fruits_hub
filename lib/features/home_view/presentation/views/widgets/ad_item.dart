@@ -13,34 +13,46 @@ class AdItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      height: 200,
       width: double.infinity,
       decoration: BoxDecoration(
-        image:  DecorationImage(image: AssetImage(Assets.imagesFruits,) ),
+        borderRadius: BorderRadius.circular(20),
       ),
-      child:  Stack(
+      child: Stack(
+        clipBehavior: Clip.hardEdge,
         alignment: Alignment.topRight,
         children: [
-          Image.asset(Assets.imagesGreenad),
+          /// Wrap the image in ClipRRect to apply the border radius
+          ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Image.asset(
+              'assets/images/offers.jpg',
+              fit: BoxFit.fill,
+              height: 170,
+              width: double.infinity,
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Column(
-              spacing: 20,
+              spacing: 20, // This will give an error; see note below
               children: [
-                Text( S.of(context).specialoffers,style: Styles.regular13.copyWith(color: Colors.white),),
-                Text( S.of(context).discount,style: Styles.bold19.copyWith(color: Colors.white),),
+                Text(
+                  S.of(context).discount,
+                  style: Styles.bold19.copyWith(color: Colors.white),
+                ),
                 CustomButton(
-                    onPressed:(){},
-                    width: 116,
-                    height: 32,
-                    title: S.of(context).shopnow,
-                    backgroundColor: Colors.white,
-                    borderRadius: 4,
-                    titleStyle: Styles.bold13
-                )
-
+                  onPressed: () {},
+                  width: 116,
+                  height: 50,
+                  title: S.of(context).shopnow,
+                  backgroundColor: Colors.white,
+                  borderRadius: 4,
+                  titleStyle: Styles.bold13,
+                ),
               ],
             ),
-          )
+          ),
         ],
       ),
     );

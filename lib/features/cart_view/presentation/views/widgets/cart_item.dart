@@ -25,12 +25,22 @@ final void Function()? onPressedDelete;
             color: Color(0xffF1F1F5)
         ),),
       child: Row(
+        spacing: 0,
         children: [
           Container(
-            height:100,
-            color:Color(0xffF3F5F7),
-            child: Image.network(cartItemEntity.productEntity.imageUrl??'',fit: BoxFit.cover,),
+            height: 100,
+            width: 100,
+            margin: const EdgeInsets.all(8.0),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              image: DecorationImage(
+                image: NetworkImage(cartItemEntity.productEntity.imageUrl ?? ''),
+                fit: BoxFit.fill, // or BoxFit.contain depending on your layout
+              ),
+            ),
           ),
+
+Spacer(),
           Padding(
             padding: const EdgeInsets.all(6.0),
             child: SizedBox(

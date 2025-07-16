@@ -12,15 +12,15 @@ final ProductEntity productEntity;
   @override
   Widget build(BuildContext context) {
     return Column(
-      spacing: 10,
+      spacing: 5,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Container(
-          height: 80,
-          width: 80,
+          height: 100,
+          width: 100,
           child: Image.network(productEntity.imageUrl!,fit: BoxFit.fill,),
         ),
-        Text(productEntity.name)
+
       ],
     );
   }

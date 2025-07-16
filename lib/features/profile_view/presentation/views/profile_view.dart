@@ -51,6 +51,13 @@ class _ProfileViewState extends State<ProfileView> {
           ScaffoldMessenger.of(context).showSnackBar(
              SnackBar(content: Text(S.of(context).profileupdatedsuccessfully)),
           );
+          PersistentNavBarNavigator.pushNewScreen(
+            context,
+            screen: const SigninView(),
+            withNavBar: true,
+            pageTransitionAnimation:
+            PageTransitionAnimation.cupertino,
+          );
         }
       },
       builder: (context, state) {
@@ -213,8 +220,7 @@ class _ProfileViewState extends State<ProfileView> {
                                               email: email?.trim(),
                                             );
                                             Navigator.pop(context);
-                                            BlocProvider.of<SigninCubit>(
-                                                context).logOut();
+
 
                                           },
                                           child:  Text( S.of(context).confirm),

@@ -71,7 +71,7 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
                            Row(
                              children: [
                                Text('${widget.productEntity.price}'r' $',style: Styles.bold19.copyWith(color: Styles.secondaryColor),),
-                               Text('/ pound',style: Styles.bold16.copyWith(color: Color(0xffF8C76D)),)
+
                              ],
                            )
                          ],
@@ -141,20 +141,20 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
                     ),
                     Text(widget.productEntity.description,
                     maxLines: 10,
-                    style:Styles.regular13.copyWith(color: Color(0xff979899)),),
+                    style:Styles.regular16.copyWith(color: Color(0xff979899)),),
 
                     Row(
                       spacing: 10,
                       children: [
-                         Expanded(child: ProductDetailsCard(title: '${widget.productEntity.expMonthes} days', subTitle: 'Expiration', image: Assets.imagesExpire,)),
-                         Expanded(child: ProductDetailsCard(title: widget.productEntity.isOrganig?'100%':'0%', subTitle: 'Organig', image: Assets.imagesOrganig,)),
+                         Expanded(child: ProductDetailsCard(title: '${widget.productEntity.expMonthes} ${S.of(context).day}', subTitle: S.of(context).experation, image: Assets.imagesExpire,)),
+                         Expanded(child: ProductDetailsCard(title: widget.productEntity.isOrganig?'100%':'0%', subTitle: S.of(context).organig, image: Assets.imagesOrganig,)),
                       ],
                     ),
                     Row(
                       spacing: 10,
                       children: [
-                        Expanded(child: ProductDetailsCard(title: '${widget.productEntity.numOfCalories} Calories', subTitle: '${widget.productEntity.unitAmount} grams', image: Assets.imagesCalorie,)),
-                         Expanded(child: ProductDetailsCard(title: widget.productEntity.avgRating.toStringAsFixed(1), subTitle: 'Reviews', image: Assets.imagesReview,)),
+                        Expanded(child: ProductDetailsCard(title: '${widget.productEntity.numOfCalories} ${S.of(context).calories}', subTitle: '${widget.productEntity.unitAmount} ${S.of(context).gram}', image: Assets.imagesCalorie,)),
+                         Expanded(child: ProductDetailsCard(title: widget.productEntity.avgRating.toStringAsFixed(1), subTitle: S.of(context).reviews, image: Assets.imagesReview,)),
                       ],
                     ),
                     SizedBox(height: 20,),

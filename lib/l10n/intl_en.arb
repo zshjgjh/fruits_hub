@@ -2,8 +2,8 @@
  "skip": "Skip",
   "start": "Start",
  "welcometo" : "Welcome to",
-  "splash1": "Discover a unique shopping experience with FruitHUB. Explore our wide selection of premium fresh fruits and enjoy the best deals and top quality.",
-  "splash2": "We offer you the finest carefully selected fruits. Check the details, photos, and reviews to make sure you choose the perfect fruit.",
+  "splash1": "Discover a delicious fast food experience with Burger House. Enjoy mouthwatering meals, quick service, and unbeatable value — all in one place!",
+  "splash2":"We serve fresh, flavorful fast food made just for you. Browse the menu, see what others love, and enjoy every bite!",
   "searchandShop": "earch and Shop",
   "login": "Login",
   "newAccount": "New Account",
@@ -187,9 +187,38 @@
 
  "nameRequired": "Name is required.",
  "verifyemail": "We send you a verification email",
- "checkemail": "Check your email"
+ "checkemail": "Check your email",
+ "day": "day",
+ "gram": "gram",
+ "organig": "organig",
+ "experation": "Experation",
+ "calories": "calories",
+ "homeview": "Home",
+ "account": "My Account",
+ "wanttologout": "Do you want to logout",
 
+ "error_weak_password": "The password provided is too weak.",
+ "error_email_already_in_use": "The account already exists for that email.",
+ "error_unknown_firebase": "Unknown Firebase Auth error.",
+ "error_user_not_found": "No user found for that email.",
+ "error_wrong_password": "Wrong password provided for that user.",
+ "error_no_user_signed_in": "No user is currently signed in.",
+ "error_require_current_password": "You must enter your current password to re-authenticate.",
+ "error_invalid_current_password": "The current password is incorrect.",
+ "error_new_password_weak": "The new password is too weak.",
+ "error_email_used": "This email address is already in use.",
+ "error_invalid_email": "The email address is invalid.",
+ "error_requires_recent_login": "Please sign in again to perform this action.",
+ "error_unknown": "An unknown error occurred.",
+ "error_profile_update_failed": "Failed to update profile: {error}",
+ "error_signout_failed": "Failed to sign out: {error}"
 }
+
+
+
+
+
+
 
 
 

@@ -55,7 +55,7 @@ class _FavoritesViewState extends State<FavoritesView> {
                       crossAxisCount: 2,
                       mainAxisSpacing: 16,
                       crossAxisSpacing: 16,
-                      childAspectRatio: 0.75,
+                      childAspectRatio: 0.7,
                     ),
                   ):SliverToBoxAdapter(child: Center(child: Text(S.of(context).nofavorite,style: Styles.bold19,)))
                 

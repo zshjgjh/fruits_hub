@@ -47,8 +47,8 @@ class CheckoutTimeline extends StatelessWidget {
               )
                   : DotIndicator(
                 color: isCurrent
-                    ? Styles.secondaryColor
-                    : Colors.grey[400],
+                    ?  Colors.grey[400]
+                    : Colors.grey[700],
                 size: 32,
                 child: Center(
                   child: Text(
@@ -70,7 +70,7 @@ class CheckoutTimeline extends StatelessWidget {
               steps[index],
               textAlign: TextAlign.center,
               style: index == currentStep
-                  ? Styles.bold16.copyWith(color: Styles.secondaryColor)
+                  ? Styles.bold16.copyWith(color:  Colors.grey[400],)
                   : index < maxStepReached
                   ? Styles.bold16.copyWith(color: Styles.primaryColor)
                   : Styles.bold16.copyWith(color: Colors.grey),

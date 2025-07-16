@@ -9,6 +9,8 @@ import 'package:stylish_bottom_bar/stylish_bottom_bar.dart';
 import '../../features/home_view/presentation/views/home_view.dart';
 import '../../features/home_view/presentation/views/products_view.dart';
 import '../../features/home_view/presentation/views/widgets/home_view_body.dart';
+import '../../generated/l10n.dart';
+import '../utilis/styles.dart';
 
 class buildBottomBar extends StatelessWidget {
   const buildBottomBar({
@@ -31,28 +33,36 @@ class buildBottomBar extends StatelessWidget {
       ],
       items: [
         PersistentBottomNavBarItem(
+          title: S.of(context).homeview,
+            textStyle: Styles.regular16,
             icon: const Icon(Icons.home),
-            activeColorPrimary: Colors.deepOrange,
+            activeColorPrimary: Styles.primaryColor,
             inactiveColorPrimary: Colors.grey,
-            activeColorSecondary: Colors.green,
+            activeColorSecondary: Colors.white
         ),
         PersistentBottomNavBarItem(
+            title: S.of(context).products,
+            textStyle: Styles.regular16,
             icon: const Icon(Icons.grid_view_rounded),
-            activeColorPrimary: Colors.deepOrange,
+            activeColorPrimary: Styles.primaryColor,
             inactiveColorPrimary: Colors.grey,
-            activeColorSecondary: Colors.green),
+            activeColorSecondary: Colors.white),
 
         PersistentBottomNavBarItem(
+            title: S.of(context).cart,
+            textStyle: Styles.regular16,
             icon: const Icon(Icons.add_shopping_cart_outlined),
-            activeColorPrimary: Colors.deepOrange,
+            activeColorPrimary: Styles.primaryColor,
             inactiveColorPrimary: Colors.grey,
-            activeColorSecondary: Colors.green),
+            activeColorSecondary: Colors.white),
 
         PersistentBottomNavBarItem(
+            title: S.of(context).profile,
+            textStyle: Styles.regular16,
             icon: const Icon(Icons.person),
-            activeColorPrimary: Colors.deepOrange,
+            activeColorPrimary: Styles.primaryColor,
             inactiveColorPrimary: Colors.grey,
-            activeColorSecondary: Colors.green),
+            activeColorSecondary: Colors.white),
       ],
       animationSettings: const NavBarAnimationSettings(
         navBarItemAnimation: ItemAnimationSettings(

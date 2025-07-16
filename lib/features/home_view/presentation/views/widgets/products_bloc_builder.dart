@@ -40,7 +40,7 @@ BlocBuilder<ProductsCubit, ProductsState> productsBlocBuilder() {
             ),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
-                childAspectRatio: 3.2 / 4,
+                childAspectRatio: 3.2 / 4.5,
                 crossAxisSpacing: 0,
                 mainAxisSpacing: 20));
       }else if(state is ProductsFailure){

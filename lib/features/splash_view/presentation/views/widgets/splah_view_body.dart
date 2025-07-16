@@ -30,11 +30,8 @@ class _SplashViewBodyState extends State<SplashViewBody> {
         children: [
           Align(
             alignment: Alignment.topLeft,
-              child: Image.asset('assets/images/leaf.png')),
+              child: Image.asset("assets/images/bg.jpg"),)
 
-          Image.asset('assets/images/logo.png'),
-
-          Image.asset('assets/images/circles.png',fit: BoxFit.fill,),
 
         ],
       );

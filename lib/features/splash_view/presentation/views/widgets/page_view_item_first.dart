@@ -1,89 +1,110 @@
-import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
-import 'package:fruits_hub/core/utilis/app_routers.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../../../../core/utilis/constants.dart';
-import '../../../../../core/utilis/shared_prefrences.dart';
-import '../../../../../core/utilis/styles.dart';
+import 'package:fruits_hub/core/utilis/styles.dart';
+import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../generated/assets.dart';
 import '../../../../../generated/l10n.dart';
 
 class PageViewItemFirst extends StatelessWidget {
-  const PageViewItemFirst({super.key});
+  const PageViewItemFirst({
+    super.key,
+    required this.onNextPage,
+  });
+
+  final VoidCallback onNextPage;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Stack(
-          clipBehavior: Clip.none,
-            children: [
-              SizedBox(
-                width: double.infinity,
-                child: Image.asset(
-                  Assets.imagesPinkbg,
-                  fit: BoxFit.fill,
-                  color: Colors.pinkAccent.withOpacity(.15),
-                ),
-              ),
-              Positioned(
-                top: 30,
-                right: 15,
-                child: GestureDetector(
-                  onTap: (){
+    final screenHeight = MediaQuery.of(context).size.height;
 
-                  },
-                  child: GestureDetector(
-                    onTap: (){
-                      SharedPreferencesSingelton.setBool(kIsOnBoardingViewSeen, true);
-                      GoRouter.of(context).pushReplacement(AppRouters.kLoginView);
-                    },
-                    child: Text(
-                      S.of(context).skip,
-                      style: Styles.semiBold13.copyWith(color: Color(0xFF949D9E)),
-                    ),
+    return Scaffold(
+      body: Column(
+        children: [
+          // Top image with custom curve
+          Stack(
+            children: [
+              ClipPath(
+                clipper: BottomCurveClipper(),
+                child: SizedBox(
+                  height: screenHeight * 0.6,
+                  width: double.infinity,
+                  child: Image.asset(
+                    'assets/images/bg.jpg',
+                    fit: BoxFit.cover,
                   ),
                 ),
               ),
               Positioned(
-                  right: 0,
-                  left: 0,
-                  bottom: -60,
-                  child: Image.asset(Assets.imagesFruitbasket)),
-            ]),
-        Spacer(flex: 2,),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              S.of(context).welcometo,
-              style: Styles.bold23.copyWith(color: Styles.primaryColor),
+                top: 40,
+                right: 20,
+                child: GestureDetector(
+                  onTap: onNextPage,
+                  child: Text(
+                    S.of(context).skip,
+                    style: Styles.semiBold13,
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          // White container with text + button
+          Expanded(
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black12,
+                    offset: Offset(0, -2),
+                    blurRadius: 10,
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 16),
+                  Text(
+                    S.of(context).splash1,
+                    style: Styles.regular16.copyWith(color: Colors.grey[600]),
+                  ),
+                  const Spacer(),
+                  CustomButton(
+                    onPressed: onNextPage,
+                    title: S.of(context).next,
+                    backgroundColor: Styles.primaryColor,
+                    borderRadius: 16,
+                    titleStyle: Styles.bold16.copyWith(color: Color(0xFFFFFFFF)),
+                    width: double.infinity,
+                    height: 54,
+                  ),
+                ],
+              ),
             ),
-            Text(
-              ' Fruit',
-              style: Styles.bold23.copyWith(color: Styles.primaryColor),
-            ),
-            Text(
-              ' Hub ',
-              style: Styles.bold23.copyWith(color: Styles.secondaryColor),
-            ),
-
-          ],
-        ),
-        Spacer(flex: 1,),
-        Text(S.of(context).splash1,
-          style: Styles.bold16,
-          overflow: TextOverflow.visible,
-          softWrap: true,
-          maxLines: 8,
-          textAlign: TextAlign.center,
-        ),
-
-        Spacer(flex: 7,)
-
-
-      ],
+          ),
+        ],
+      ),
     );
   }
+}
+
+// Custom clipper for curved image bottom
+class BottomCurveClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    final path = Path();
+    path.lineTo(0, size.height - 50);
+    path.quadraticBezierTo(
+      size.width / 2, size.height, size.width, size.height - 50,
+    );
+    path.lineTo(size.width, 0);
+    path.close();
+    return path;
+  }
+
+  @override
+  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
 }

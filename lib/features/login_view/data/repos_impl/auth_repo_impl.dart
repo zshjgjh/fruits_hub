@@ -43,7 +43,6 @@ class AuthRepoImpl implements AuthRepo {
           UserEntity(name: name, email: user.email!, id: user.uid);
       await addUserData(path: kUsers, userEntity: userEntity, id: user.uid);
       addUserDataLocally(userEntity);
-      await user.sendEmailVerification();
       return right(userEntity);
     } catch (e) {
       if (user != null) {
@@ -65,16 +64,13 @@ class AuthRepoImpl implements AuthRepo {
         password: password,
       );
 
-      // Reload to get the latest emailVerified status
-      await user.reload();
-      user = FirebaseAuth.instance.currentUser!;
 
       // Check email verification
-      if (!user.emailVerified) {
+     // if (!user.emailVerified) {
         // Optionally: sign out user to avoid holding session
-        await FirebaseAuth.instance.signOut();
-        return left(ServerFailure('Please verify your email before logging in.'));
-      }
+     //   await FirebaseAuth.instance.signOut();
+    //   return left(ServerFailure('Please verify your email before logging in.'));
+   //   }
 
       UserEntity userEntity = await getUserData(path: kUsers, id: user.uid);
       addUserDataLocally(userEntity);

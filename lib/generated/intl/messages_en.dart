@@ -20,10 +20,15 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
+  static String m0(error) => "Failed to update profile: ${error}";
+
+  static String m1(error) => "Failed to sign out: ${error}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aboitus": MessageLookupByLibrary.simpleMessage("About us"),
     "aboutus": MessageLookupByLibrary.simpleMessage("About us"),
+    "account": MessageLookupByLibrary.simpleMessage("My Account"),
     "addcard": MessageLookupByLibrary.simpleMessage("Add new card"),
     "addnewpayment": MessageLookupByLibrary.simpleMessage(
       "+ Add new payment method",
@@ -33,6 +38,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "agreeterms": MessageLookupByLibrary.simpleMessage("please agree terms"),
     "apple": MessageLookupByLibrary.simpleMessage("Signin with Apple"),
     "bestseller": MessageLookupByLibrary.simpleMessage("Best seller"),
+    "calories": MessageLookupByLibrary.simpleMessage("calories"),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "cardExpired": MessageLookupByLibrary.simpleMessage("Card has expired"),
     "cardNumberDigits": MessageLookupByLibrary.simpleMessage(
@@ -67,6 +73,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "cvvDigits": MessageLookupByLibrary.simpleMessage(
       "CVV must be exactly 3 digits",
     ),
+    "day": MessageLookupByLibrary.simpleMessage("day"),
     "deleteall": MessageLookupByLibrary.simpleMessage("Delete all"),
     "delivery": MessageLookupByLibrary.simpleMessage("Delivery"),
     "deliveryonplace": MessageLookupByLibrary.simpleMessage(
@@ -87,7 +94,49 @@ class MessageLookup extends MessageLookupByLibrary {
     "enternewaddress": MessageLookupByLibrary.simpleMessage(
       "Enter new address",
     ),
+    "error_email_already_in_use": MessageLookupByLibrary.simpleMessage(
+      "The account already exists for that email.",
+    ),
+    "error_email_used": MessageLookupByLibrary.simpleMessage(
+      "This email address is already in use.",
+    ),
+    "error_invalid_current_password": MessageLookupByLibrary.simpleMessage(
+      "The current password is incorrect.",
+    ),
+    "error_invalid_email": MessageLookupByLibrary.simpleMessage(
+      "The email address is invalid.",
+    ),
+    "error_new_password_weak": MessageLookupByLibrary.simpleMessage(
+      "The new password is too weak.",
+    ),
+    "error_no_user_signed_in": MessageLookupByLibrary.simpleMessage(
+      "No user is currently signed in.",
+    ),
+    "error_profile_update_failed": m0,
+    "error_require_current_password": MessageLookupByLibrary.simpleMessage(
+      "You must enter your current password to re-authenticate.",
+    ),
+    "error_requires_recent_login": MessageLookupByLibrary.simpleMessage(
+      "Please sign in again to perform this action.",
+    ),
+    "error_signout_failed": m1,
+    "error_unknown": MessageLookupByLibrary.simpleMessage(
+      "An unknown error occurred.",
+    ),
+    "error_unknown_firebase": MessageLookupByLibrary.simpleMessage(
+      "Unknown Firebase Auth error.",
+    ),
+    "error_user_not_found": MessageLookupByLibrary.simpleMessage(
+      "No user found for that email.",
+    ),
+    "error_weak_password": MessageLookupByLibrary.simpleMessage(
+      "The password provided is too weak.",
+    ),
+    "error_wrong_password": MessageLookupByLibrary.simpleMessage(
+      "Wrong password provided for that user.",
+    ),
     "expdate": MessageLookupByLibrary.simpleMessage("Expiration date"),
+    "experation": MessageLookupByLibrary.simpleMessage("Experation"),
     "facebook": MessageLookupByLibrary.simpleMessage("Signin with Facebook"),
     "failAddCard": MessageLookupByLibrary.simpleMessage("Failed to add card"),
     "failaddcard": MessageLookupByLibrary.simpleMessage("Fail add card"),
@@ -124,9 +173,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "forgetPassword": MessageLookupByLibrary.simpleMessage("Forget Password"),
     "general": MessageLookupByLibrary.simpleMessage("General"),
     "google": MessageLookupByLibrary.simpleMessage("Signin with Google"),
+    "gram": MessageLookupByLibrary.simpleMessage("gram"),
     "haveaccount": MessageLookupByLibrary.simpleMessage("Have an account?"),
     "hi": MessageLookupByLibrary.simpleMessage("Hi"),
     "home": MessageLookupByLibrary.simpleMessage("Home"),
+    "homeview": MessageLookupByLibrary.simpleMessage("Home"),
     "invalidCardName": MessageLookupByLibrary.simpleMessage(
       "Invalid card holder name",
     ),
@@ -187,6 +238,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "orders": MessageLookupByLibrary.simpleMessage("Orders"),
     "ordershipping": MessageLookupByLibrary.simpleMessage("Order Shipping"),
     "ordersumary": MessageLookupByLibrary.simpleMessage("Order Summary:"),
+    "organig": MessageLookupByLibrary.simpleMessage("organig"),
     "ourproducts": MessageLookupByLibrary.simpleMessage("Our Products"),
     "password": MessageLookupByLibrary.simpleMessage("Password"),
     "passwordRequired": MessageLookupByLibrary.simpleMessage(
@@ -273,10 +325,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "sortby": MessageLookupByLibrary.simpleMessage("Sort by"),
     "specialoffers": MessageLookupByLibrary.simpleMessage("Special offers"),
     "splash1": MessageLookupByLibrary.simpleMessage(
-      "Discover a unique shopping experience with FruitHUB. Explore our wide selection of premium fresh fruits and enjoy the best deals and top quality.",
+      "Discover a delicious fast food experience with Burger House. Enjoy mouthwatering meals, quick service, and unbeatable value — all in one place!",
     ),
     "splash2": MessageLookupByLibrary.simpleMessage(
-      "We offer you the finest carefully selected fruits. Check the details, photos, and reviews to make sure you choose the perfect fruit.",
+      "We serve fresh, flavorful fast food made just for you. Browse the menu, see what others love, and enjoy every bite!",
     ),
     "start": MessageLookupByLibrary.simpleMessage("Start"),
     "submitreview": MessageLookupByLibrary.simpleMessage("Submit Review"),
@@ -308,6 +360,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "We send you a verification email",
     ),
     "wait": MessageLookupByLibrary.simpleMessage("Waiting"),
+    "wanttologout": MessageLookupByLibrary.simpleMessage(
+      "Do you want to logout",
+    ),
     "welcometo": MessageLookupByLibrary.simpleMessage("Welcome to"),
     "writereview": MessageLookupByLibrary.simpleMessage("Write review"),
     "youhave": MessageLookupByLibrary.simpleMessage("You have"),

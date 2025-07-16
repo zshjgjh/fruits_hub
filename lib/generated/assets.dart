@@ -6,6 +6,8 @@ class Assets {
   static const String imagesApple = 'assets/images/apple.png';
   static const String imagesArrowBack = 'assets/images/arrowBack.png';
   static const String imagesAvatar = 'assets/images/avatar.png';
+  static const String imagesBg = 'assets/images/bg.jpg';
+  static const String imagesBgg = 'assets/images/bgg.jpg';
   static const String imagesBox = 'assets/images/box.png';
   static const String imagesCalorie = 'assets/images/calorie.png';
   static const String imagesCircles = 'assets/images/circles.png';
@@ -33,6 +35,7 @@ class Assets {
   static const String imagesMasterCard = 'assets/images/masterCard.png';
   static const String imagesNotification = 'assets/images/notification.png';
   static const String imagesNotifications = 'assets/images/notifications.png';
+  static const String imagesOffers = 'assets/images/offers.jpg';
   static const String imagesOrder = 'assets/images/order.png';
   static const String imagesOrderShipping = 'assets/images/orderShipping.png';
   static const String imagesOrganig = 'assets/images/organig.png';

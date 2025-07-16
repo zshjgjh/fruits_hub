@@ -16,6 +16,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/utilis/styles.dart';
 import '../../../../generated/assets.dart';
 import '../../../../generated/l10n.dart';
+import '../../../login_view/presentation/views/signin_view.dart';
 import 'favorite_view.dart';
 import 'my_orders_view.dart';
 
@@ -32,7 +33,19 @@ class _MyAccountViewState extends State<MyAccountView> {
   bool themeValue=false;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BlocListener<SigninCubit, SigninState>(
+  listener: (context, state) {
+  if(state is SigninSuccess){
+    PersistentNavBarNavigator.pushNewScreen(
+      context,
+      screen: const SigninView(),
+      withNavBar: true,
+      pageTransitionAnimation:
+      PageTransitionAnimation.cupertino,
+    );
+  }
+  },
+  child: Scaffold(
       body: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
@@ -186,7 +199,8 @@ class _MyAccountViewState extends State<MyAccountView> {
           )
         ],
       ),
-    );
+    ),
+);
   }
 }
 void showLogoutDialog(BuildContext context) {
@@ -211,7 +225,7 @@ void showLogoutDialog(BuildContext context) {
               const SizedBox(height: 8),
               // نص العنوان
               Text(
-                'هل ترغب في تسجيل الخروج ؟',
+                S.of(context).wanttologout,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 16,
@@ -235,7 +249,7 @@ void showLogoutDialog(BuildContext context) {
                         ),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                       ),
-                      child: Text('لا أرغب', style: TextStyle(color: Colors.green)),
+                      child: Text(S.of(context).cancel, style: TextStyle(color: Colors.green)),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -244,6 +258,14 @@ void showLogoutDialog(BuildContext context) {
                     child: ElevatedButton(
                       onPressed: () {
                        BlocProvider.of<SigninCubit>(context).logOut();
+                       Navigator.pop(context);
+                       PersistentNavBarNavigator.pushNewScreen(
+                         context,
+                         screen: const SigninView(),
+                         withNavBar: true,
+                         pageTransitionAnimation:
+                         PageTransitionAnimation.cupertino,
+                       );
 
                       },
                       style: ElevatedButton.styleFrom(
@@ -253,7 +275,7 @@ void showLogoutDialog(BuildContext context) {
                         ),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                       ),
-                      child: Text('تأكيد', style: TextStyle(color: Colors.white)),
+                      child: Text(S.of(context).confirm, style: TextStyle(color: Colors.white)),
                     ),
                   ),
                 ],

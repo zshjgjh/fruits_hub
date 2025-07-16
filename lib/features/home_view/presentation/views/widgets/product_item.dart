@@ -27,6 +27,7 @@ class ProductItem extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Column(
+          spacing: 5,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             BlocBuilder<FavoriteCubit, FavoriteState>(
@@ -46,14 +47,14 @@ class ProductItem extends StatelessWidget {
               },
             ),
             SizedBox(
-              height: 100,
-              width: 120,
+              height: 120,
+              width: 150,
               child: Image.network(
                 productEntity.imageUrl ?? '',
                 fit: BoxFit.cover,
               ),
             ),
-            Text(productEntity.name, style: Styles.bold19),
+            Text(productEntity.name, style: Styles.bold16,maxLines:1,softWrap: true,overflow: TextOverflow.fade,),
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
@@ -62,7 +63,7 @@ class ProductItem extends StatelessWidget {
                   style: Styles.bold19.copyWith(color: Color(0xFFF4A91F)),
                 ),
                 Text(
-                  r' $ / pound',
+                  r' $ ',
                   style: Styles.bold16.copyWith(color: Color(0xFFF8C76D)),
                 ),
                 Spacer(),
@@ -71,7 +72,7 @@ class ProductItem extends StatelessWidget {
                   width: 40,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(90),
-                    color: Color(0xFF1B5E37),
+                    color: Styles.primaryColor,
                   ),
                   child: IconButton(
                     onPressed: () {

@@ -147,17 +147,6 @@ class FireAuthService {
       // Firebase sign out
       await FirebaseAuth.instance.signOut();
 
-      // Google sign out
-      final googleSignIn = GoogleSignIn();
-      if (await googleSignIn.isSignedIn()) {
-        await googleSignIn.signOut();
-      }
-
-      // Facebook sign out (only if logged in)
-      final accessToken = await FacebookAuth.instance.accessToken;
-      if (accessToken != null) {
-        await FacebookAuth.instance.logOut();
-      }
 
     } catch (e) {
       // تأكد أن ServerFailure معرف
