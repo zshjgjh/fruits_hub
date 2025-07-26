@@ -259,13 +259,7 @@ void showLogoutDialog(BuildContext context) {
                       onPressed: () {
                        BlocProvider.of<SigninCubit>(context).logOut();
                        Navigator.pop(context);
-                       PersistentNavBarNavigator.pushNewScreen(
-                         context,
-                         screen: const SigninView(),
-                         withNavBar: true,
-                         pageTransitionAnimation:
-                         PageTransitionAnimation.cupertino,
-                       );
+
 
                       },
                       style: ElevatedButton.styleFrom(
